@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CuisineKH - ស្វែងរកមុខម្ហូបខ្មែរ</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Google Fonts for Khmer -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-green': '#104127',
+                        'primary-red': '#AD343E',
+                        'light-red': '#DD070C',
+                        'soft-skin': '#F8D3BD',
+                        'light-bg': '#FBF2E8',
+                        'footer-bg': '#283B3F',
+                        'cream-bg': 'rgba(243, 233, 221, 0.87)',
+                        'lightgray': '#55504C'
+                    },
+                    fontFamily: {
+                        'khmer': ['Siemreap', 'Khmer OS Siemreap', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-khmer bg-white">
+
+    <!-- Header -->
+    <header class="bg-cream-bg h-[90px] fixed top-0 left-0 right-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4 h-full flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <img src="https://www.figma.com/api/mcp/asset/4e9e6d3f-d437-43b7-ab27-c448a3e1afcc" alt="CuisineKH Logo"
+                    class="h-[90px] w-[165px] object-cover">
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex items-center gap-7">
+                <a href="#home" class="text-light-red text-base font-normal hover:opacity-80 transition">ទំព័រដេីម</a>
+                <a href="#menu"
+                    class="text-[#642F28] text-base font-normal hover:text-light-red transition">មុខម្ហូបទូទៅ</a>
+
+                <!-- Dropdown -->
+                <div class="relative dropdown-wrapper">
+                    <button
+                        class="flex items-center gap-2 text-[#642F28] text-base font-normal hover:text-light-red transition">
+                        <span>ម្ហូបតាមខេត្ត</span>
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <!-- Dropdown Menu -->
+                    <div class="dropdown-menu absolute top-full mt-2 bg-white rounded-lg shadow-lg py-2 hidden">
+                        <a href="#" class="block px-4 py-2 text-primary-green hover:bg-gray-100">សៀមរាប</a>
+                        <a href="#" class="block px-4 py-2 text-primary-green hover:bg-gray-100">កំពត</a>
+                        <a href="#" class="block px-4 py-2 text-primary-green hover:bg-gray-100">កែប</a>
+                    </div>
+                </div>
+
+                <a href="#about"
+                    class="text-[#642F28] text-base font-normal hover:text-light-red transition">អំពីយើង</a>
+            </nav>
+
+            <!-- Login & Cart -->
+            <div class="flex items-center gap-4">
+                <button
+                    class="border border-[#642F28] rounded-[5px] px-6 py-2 text-[#642F28] hover:bg-[#642F28] hover:text-white transition">
+                    Log in
+                </button>
+                <button class="relative">
+                    <svg class="w-6 h-6 text-[#642F28]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Hero Section -->
+    <section id="home" class="mt-[90px] relative h-[823px] bg-cover bg-center"
+        style="background-image: url('https://www.figma.com/api/mcp/asset/f12f1d52-b388-49fb-bce8-a07f5a948762');">
+        <div class="absolute inset-0 bg-black bg-opacity-20"></div>
+        <div class="relative z-10 container mx-auto px-4 h-full flex flex-col items-center justify-center">
+            <h1 class="text-soft-skin text-[40px] text-center mb-8 font-normal">ស្វែងរកបន្ថែម</h1>
+
+            <!-- Search Bar -->
+            <div class="bg-light-bg rounded-[10px] w-full max-w-[809px] h-[93px] flex items-center px-6 gap-4">
+                <svg class="w-[30px] h-[30px] text-lightgray opacity-50" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input type="text" placeholder="វាយឈ្មោះមុខម្ហូប (ឧ. ទឹកគ្រឿង, នំបញ្ចុក..)"
+                    class="flex-1 bg-transparent outline-none text-[20px] text-lightgray opacity-70">
+                <button
+                    class="bg-primary-green text-white px-10 py-3 rounded-[10px] text-[20px] hover:bg-opacity-90 transition">
+                    ស្វែងរក
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Dishes Section -->
+    <section id="menu" class="py-16 px-4">
+        <div class="container mx-auto">
+            <!-- Title -->
+            <div class="text-center mb-12">
+                <h2 class="text-primary-green text-[36px] font-normal mb-4">មុខម្ហូបទូទៅដែលពេញនិយម</h2>
+                <div class="w-[623px] h-[1px] bg-gray-300 mx-auto"></div>
+            </div>
+
+            <!-- Dishes Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-5xl mx-auto">
+                <!-- Dish 1 -->
+                <div class="flex flex-col items-center">
+                    <div class="relative mb-6">
+                        <img src="https://www.figma.com/api/mcp/asset/03c0ba21-c2e6-419b-bc7c-06963d36cbd1"
+                            alt="ខត្រីប៉េងប៉ោះ" class="w-[279px] h-[244px] rounded-full object-cover">
+                    </div>
+                    <h3 class="text-primary-green text-[28px] mb-6 text-center">ខត្រីប៉េងប៉ោះ</h3>
+                    <button
+                        class="bg-primary-green text-light-bg px-6 py-3 rounded-[10px] text-[28px] flex items-center gap-2 hover:bg-opacity-90 transition">
+                        មេីលបន្ថែម
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Dish 2 -->
+                <div class="flex flex-col items-center">
+                    <div class="relative mb-6">
+                        <img src="https://www.figma.com/api/mcp/asset/8195ca3f-ac1d-47aa-ae43-3a3dd585c4e5"
+                            alt="មាន់ដុតទឹកឃ្មុំ" class="w-[279px] h-[244px] rounded-full object-cover">
+                    </div>
+                    <h3 class="text-primary-green text-[28px] mb-6 text-center">មាន់ដុតទឹកឃ្មុំ</h3>
+                    <button
+                        class="bg-primary-green text-light-bg px-6 py-3 rounded-[10px] text-[28px] flex items-center gap-2 hover:bg-opacity-90 transition">
+                        មេីលបន្ថែម
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Dish 3 -->
+                <div class="flex flex-col items-center">
+                    <div class="relative mb-6">
+                        <img src="https://www.figma.com/api/mcp/asset/daf24718-d05a-489e-97ca-b3ae4ee84649"
+                            alt="ឡុកឡាក់" class="w-[279px] h-[244px] rounded-full object-cover">
+                    </div>
+                    <h3 class="text-primary-green text-[28px] mb-6 text-center">ឡុកឡាក់</h3>
+                    <button
+                        class="bg-primary-green text-light-bg px-6 py-3 rounded-[10px] text-[28px] flex items-center gap-2 hover:bg-opacity-90 transition">
+                        មេីលបន្ថែម
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="py-16 px-4 bg-gray-50">
+        <div class="container mx-auto">
+            <h2 class="text-black text-[40px] font-normal text-center mb-12">មតិរបស់អតិថិជននៃមុខម្ហូបមួយចំនួន</h2>
+
+            <!-- Review Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-7xl mx-auto">
+                <!-- Review Card 1 -->
+                <div class="bg-white border border-gray-200 rounded-xl p-6">
+                    <img src="https://www.figma.com/api/mcp/asset/0164a364-e795-46d1-b7a4-58100f1a655f" alt="ទឹកគ្រឿង"
+                        class="w-full h-[290px] rounded-t-xl object-cover mb-4">
+                    <h3 class="text-primary-green text-lg mb-2">ទឹកគ្រឿង</h3>
+                    <div class="flex gap-1 mb-2">
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                    </div>
+                </div>
+
+                <!-- Review Card 2 -->
+                <div class="bg-white border border-gray-200 rounded-xl p-6">
+                    <img src="https://www.figma.com/api/mcp/asset/8904d002-81ce-4cef-be41-36bfb7f059a8" alt="អាម៉ុកត្រី"
+                        class="w-full h-[290px] rounded-t-xl object-cover mb-4">
+                    <h3 class="text-primary-green text-lg mb-2">អាម៉ុកត្រី</h3>
+                    <div class="flex gap-1 mb-2">
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                    </div>
+                    <p class="text-xs text-gray-500">100 Reviews</p>
+                </div>
+
+                <!-- Review Card 3 -->
+                <div class="bg-white border border-gray-200 rounded-xl p-6">
+                    <img src="https://www.figma.com/api/mcp/asset/a90f0964-6c03-429c-a82b-c375d1d235b9" alt="នំបញ្ចុក"
+                        class="w-full h-[290px] rounded-t-xl object-cover mb-4">
+                    <h3 class="text-primary-green text-lg mb-2">នំបញ្ចុក</h3>
+                    <div class="flex gap-1 mb-2">
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                    </div>
+                    <p class="text-xs text-gray-500">70 Reviews</p>
+                </div>
+
+                <!-- Review Card 4 -->
+                <div class="bg-white border border-gray-200 rounded-xl p-6">
+                    <img src="https://www.figma.com/api/mcp/asset/39e1fe48-3afc-496b-a70f-7dceb2aaed4f"
+                        alt="ម្ជូរខ្ទិះសាច់គោ" class="w-full h-[290px] rounded-t-xl object-cover mb-4">
+                    <h3 class="text-primary-green text-lg mb-2">ម្ជូរខ្ទិះសាច់គោ</h3>
+                    <div class="flex gap-1 mb-2">
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                    </div>
+                    <p class="text-xs text-gray-500">40 Reviews</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurants by Province Section -->
+    <section class="py-16 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-primary-green text-[40px] font-normal text-center mb-12">ភោជនីយដ្ឋានតាមបណ្តាខេត្តល្បីៗ</h2>
+
+            <!-- Restaurant Cards -->
+            <div class="space-y-8">
+                <!-- Restaurant 1 - Siem Reap -->
+                <div class="border-t pt-8">
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="relative">
+                            <img src="https://www.figma.com/api/mcp/asset/853dfe7c-c6ae-4051-be2f-298a2cf1578e"
+                                alt="Palate Angkor Restaurant" class="w-[360px] h-[287px] rounded-[20px] object-cover">
+                            <button
+                                class="absolute top-4 right-4 bg-white rounded-full p-2 shadow-md hover:scale-110 transition">
+                                <svg class="w-5 h-5 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-primary-red text-[36px] font-bold mb-4">Palate Angkor Restaurant Angkor Siem
+                                Reap</h3>
+                            <p class="text-primary-green text-2xl mb-4">ទីតាំង : ខេត្តសៀមរាប</p>
+                            <p class="text-primary-green text-2xl mb-8">ជាភោជនីយដ្ឋានល្បីមួយនៅ ខេត្តសៀមរាប</p>
+                            <button
+                                class="bg-primary-green text-white px-6 py-3 rounded-[10px] text-2xl flex items-center gap-2 hover:bg-opacity-90 transition">
+                                មេីលបន្ថែម
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restaurant 2 - Kampot -->
+                <div class="border-t pt-8">
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="relative">
+                            <img src="https://www.figma.com/api/mcp/asset/cf883a06-fe58-4e6a-a507-f3bd226ee449"
+                                alt="Kampot Seafood & Pepper" class="w-[360px] h-[287px] rounded-[10px] object-cover">
+                            <button
+                                class="absolute top-4 right-4 bg-white rounded-full p-2 shadow-md hover:scale-110 transition">
+                                <svg class="w-5 h-5 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-primary-red text-[36px] font-bold mb-4">Kampot Seafood & Pepper and Cooking
+                                Class</h3>
+                            <p class="text-primary-green text-2xl mb-4">ទីតាំង : ខេត្ត កំពត</p>
+                            <p class="text-primary-green text-2xl mb-8">ជាភោជនីយដ្ឋានល្បីមួយនៅខេត្ត កំពត</p>
+                            <button
+                                class="bg-primary-green text-white px-6 py-3 rounded-[10px] text-2xl flex items-center gap-2 hover:bg-opacity-90 transition">
+                                មេីលបន្ថែម
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restaurant 3 - Kep -->
+                <div class="border-t pt-8">
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="relative">
+                            <img src="https://www.figma.com/api/mcp/asset/a77f2aad-27b4-4478-adfb-b612947c6261"
+                                alt="Restaurant Kep The Ware" class="w-[360px] h-[287px] rounded-[10px] object-cover">
+                            <button
+                                class="absolute top-4 right-4 bg-white rounded-full p-2 shadow-md hover:scale-110 transition">
+                                <svg class="w-5 h-5 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-primary-red text-[40px] font-bold mb-4">Restaurant Kep The Ware</h3>
+                            <p class="text-primary-green text-2xl mb-4">ទីតាំង : ខេត្ត កែប</p>
+                            <p class="text-primary-green text-2xl mb-8">ជាភោជនីយដ្ឋានល្បីមួយនៅខេត្ត តាកែវ</p>
+                            <button
+                                class="bg-primary-green text-white px-6 py-3 rounded-[10px] text-2xl flex items-center gap-2 hover:bg-opacity-90 transition">
+                                មេីលបន្ថែម
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recognition Section -->
+    <section class="bg-primary-green py-20 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-white text-[40px] font-normal text-center mb-16">មានការទទួលស្គាល់ដោយ</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16 max-w-6xl mx-auto">
+                <!-- Partner 1 -->
+                <div class="text-center">
+                    <img src="https://www.figma.com/api/mcp/asset/ac967e04-2a41-425a-b87f-c7a6ec6da72c" alt="Coca Cola"
+                        class="mx-auto mb-6 h-[93px] object-contain">
+                    <p class="text-white text-[20px]">"ជាក្រុមហ៊ុនមួយ
+                        ដែលចូលចិត្តវេបសាយមួយនេះ<br>ប្រេីប្រាស់មានភាពងាយស្រួល"</p>
+                </div>
+
+                <!-- Partner 2 -->
+                <div class="text-center">
+                    <img src="https://www.figma.com/api/mcp/asset/535d6ff0-8e53-4f6d-87ec-86c6c40cf706" alt="Visa"
+                        class="mx-auto mb-6 h-[117px] object-contain">
+                    <p class="text-white text-[20px]">"រៀបរាប់អំពីគ្រឿងផ្សំបានច្បាស់លាស់"</p>
+                </div>
+
+                <!-- Partner 3 -->
+                <div class="text-center">
+                    <img src="https://www.figma.com/api/mcp/asset/de86b81b-1714-44b8-86ed-2666b93b8975" alt="Chanel"
+                        class="mx-auto mb-6 h-[165px] object-contain">
+                    <p class="text-white text-[20px]">"ជាវេបសាយមួយដែលមានជម្រេីសច្រេីន"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cambodia Section -->
+    <section class="py-16 px-4 bg-gray-50">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row gap-12 items-center max-w-6xl mx-auto">
+                <div class="flex-1">
+                    <h2 class="text-primary-red text-[40px] font-normal mb-6">ភោជនីយដ្ឋានល្បីៗនៅខេត្តសៀមរាប</h2>
+                    <p class="text-primary-green text-[20px] mb-8">
+                        គឺជាខេត្តមួយដែលមានទីតាំងភូមិសាស្ត្រយ៉ាងអស្ចារ្យដែលទាក់ទាញ<br>
+                        ភ្ញៀវទេសចរណ៍ជាច្រេីននៅប្រទេសកម្ពុជាដែលសម្បូរទៅដោយភោជនីយដ្ឋានស្អាតៗ និង ម្ហូបពេញនិយមជាច្រេីន
+                        ចុចមេីលបន្ថែម ដេីម្បីរកភោជនីយដ្ឋានបន្ថែមនៅខេត្តនេះ</p>
+                    <button
+                        class="bg-primary-green text-light-bg px-6 py-3 rounded-[20px] text-[20px] hover:bg-opacity-90 transition">
+                        ចុចទីនេះ
+                    </button>
+                </div>
+                <div class="flex-1">
+                    <img src="https://www.figma.com/api/mcp/asset/a070be4b-8255-448b-b390-ee222afb03fd" alt="Cambodia"
+                        class="w-full h-auto object-contain">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-footer-bg py-12 px-4">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Logo & Description -->
+                <div>
+                    <img src="https://www.figma.com/api/mcp/asset/e87ed847-a448-4fbd-bf8a-0db17559d203" alt="CuisineKH"
+                        class="h-[120px] w-[220px] object-cover mb-4">
+                    <p class="text-light-bg text-[20px]">ការរក្សាទុកនិងអភិរក្សម្ហូបដល់សម្បូរបែប<br>នៅប្រទេសកម្ពុជា</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-light-bg text-[32px] font-normal mb-6">តំណភ្ជាប់</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-light-bg text-[20px] hover:text-white transition">ទំព័រដើម</a>
+                        </li>
+                        <li><a href="#menu" class="text-light-bg text-[20px] hover:text-white transition">មុខម្ហូប</a>
+                        </li>
+                        <li><a href="#about" class="text-light-bg text-[20px] hover:text-white transition">អំពីយើង</a>
+                        </li>
+                        <li><a href="#contact"
+                                class="text-light-bg text-[20px] hover:text-white transition">ការទំនាក់ទំនង់</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-light-bg text-[32px] font-normal mb-6">ទំនាក់ទំនង់ពួកយើង</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-6 h-6 text-light-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            <span class="text-light-bg text-[16px]">info@cuisinekh.com</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <svg class="w-6 h-6 text-light-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                            </svg>
+                            <span class="text-light-bg text-[16px]">+855 12 345 678</span>
+                        </div>
+                    </div>
+
+                    <!-- Newsletter -->
+                    <div class="mt-6">
+                        <div class="bg-[#D9D9D9] rounded-[25px] flex items-center px-4 h-[42px]">
+                            <input type="email" placeholder="Your email address"
+                                class="flex-1 bg-transparent outline-none text-[13px] text-black opacity-50">
+                            <span class="w-px h-6 bg-gray-400 mx-2"></span>
+                            <button class="text-primary-red text-[13px] font-medium hover:opacity-80">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sponsor -->
+                <div>
+                    <h3 class="text-white text-[16px] font-normal mb-4">Sponsor and Organize</h3>
+                    <img src="https://www.figma.com/api/mcp/asset/a25ae7c6-a964-40e4-99b4-b845c5610ac0" alt="Sponsor"
+                        class="w-[200px] h-[72px] object-cover rounded">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
